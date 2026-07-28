@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SADHAN PRADHAN — Full Stack MERN Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+</head>
+
+
+<body>
+
+  <!-- =====================================
+       PRELOADER
+  ====================================== -->
+
+  <div id="preloader">
+
+    <canvas id="preloader-canvas"></canvas>
+
+    <div class="preloader-curtain left"></div>
+    <div class="preloader-curtain right"></div>
+
+    <div class="preloader-inner">
+
+      <div class="preloader-mark">
+
+        <svg viewBox="0 0 100 100">
+
+          <defs>
+            <linearGradient id="preloaderGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4cf1ff" />
+              <stop offset="50%" stop-color="#47f0a4" />
+              <stop offset="100%" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+
+          <!-- outer decorative spin rings -->
+          <circle class="preloader-arc" cx="50" cy="50" r="46" />
+          <circle class="preloader-arc reverse" cx="50" cy="50" r="41" />
+
+          <!-- static hex outline -->
+          <polygon
+            class="preloader-hex"
+            points="50,8 84,29 84,71 50,92 16,71 16,29"
+          />
+
+          <!-- animated drawing hex -->
+          <polygon
+            class="preloader-hex-draw"
+            points="50,8 84,29 84,71 50,92 16,71 16,29"
+          />
+
+        </svg>
+
+        <span class="preloader-glyph">SP</span>
+
+      </div>
+
+      <div class="preloader-percent" id="preloaderPercent">0%</div>
+
+      <div class="preloader-log" id="preloaderLog"></div>
+
+      <div class="preloader-bar" id="preloaderBar">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="preloader-status">
+        <span class="preloader-dot"></span>
+        initializing interface
+      </div>
+
+    </div>
+
+    <div class="preloader-skip" id="preloaderSkip">
+      press esc to skip ↷
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       BACKGROUND
+  ====================================== -->
+
+  <div class="bg-grid"></div>
+
+  <div class="glow-orb orb-a"></div>
+
+  <div class="glow-orb orb-b"></div>
+
+
+  <!-- =====================================
+       NAVBAR
+  ====================================== -->
+
+  <nav>
+
+    <div class="logo">
+
+      <span class="dot"></span>
+
+      SADHAN PRADHAN 🐍
+
+    </div>
+
+
+    <div class="navlinks">
+
+      <a href="#about">
+        about
+      </a>
+
+      <a href="#skills">
+        skills
+      </a>
+
+      <a href="#projects">
+        projects
+      </a>
+
+      <a href="#contact">
+        contact
+      </a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- =====================================
+       HERO
+  ====================================== -->
+
+  <section class="hero" id="top">
+
+    <div class="eyebrow">
+      status: available for hire
+    </div>
+
+
+    <h1>
+
+      Building full-stack products
+      <br>
+
+      on the
+      <span class="grad">
+        MERN
+      </span>
+      signal path.
+
+    </h1>
+
+
+    <p class="sub">
+
+      I'm Sadhan Pradhan, a full stack developer
+      who ships with
+
+      <code>MongoDB</code>,
+      <code>Express</code>,
+      <code>React</code>
+      and
+      <code>Node.js</code>
+
+      — from schema design to the pixel
+      that reacts to it.
+
+    </p>
+
+
+    <div class="hero-cta">
+
+      <a
+        class="btn btn-primary"
+        href="#projects"
+      >
+        View projects
+      </a>
+
+      <a
+        class="btn btn-ghost"
+        href="#contact"
+      >
+        Get in touch
+      </a>
+
+    </div>
+
+
+    <!-- MERN GRAPH -->
+
+    <div
+      class="stack-graph"
+      aria-hidden="true"
+    >
+
+      <svg viewBox="0 0 760 160">
+
+        <defs>
+
+          <linearGradient
+            id="traceGrad"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="0"
+          >
+
+            <stop
+              offset="0%"
+              stop-color="#4cf1ff"
+            />
+
+            <stop
+              offset="50%"
+              stop-color="#47f0a4"
+            />
+
+            <stop
+              offset="100%"
+              stop-color="#a78bfa"
+            />
+
+          </linearGradient>
+
+        </defs>
+
+
+        <path
+          class="trace"
+          d="M90,80 H270 M330,80 H510 M570,80 H750"
+        />
+
+
+        <path
+          class="pulse p1"
+          d="M90,80 H270"
+        />
+
+        <path
+          class="pulse p2"
+          d="M330,80 H510"
+        />
+
+        <path
+          class="pulse p3"
+          d="M570,80 H750"
+        />
+
+
+        <!-- MongoDB -->
+
+        <g>
+
+          <circle
+            class="node-circle active"
+            cx="60"
+            cy="80"
+            r="30"
+          />
+
+          <text
+            class="node-label"
+            x="60"
+            y="86"
+            text-anchor="middle"
+          >
+            M
+          </text>
+
+          <text
+            class="node-label"
+            x="60"
+            y="130"
+            text-anchor="middle"
+            style="fill:#7a8ba3;font-size:11px;"
+          >
+            MongoDB
+          </text>
+
+        </g>
+
+
+        <!-- Express -->
+
+        <g>
+
+          <circle
+            class="node-circle"
+            cx="300"
+            cy="80"
+            r="30"
+          />
+
+          <text
+            class="node-label"
+            x="300"
+            y="86"
+            text-anchor="middle"
+          >
+            E
+          </text>
+
+          <text
+            class="node-label"
+            x="300"
+            y="130"
+            text-anchor="middle"
+            style="fill:#7a8ba3;font-size:11px;"
+          >
+            Express
+          </text>
+
+        </g>
+
+
+        <!-- React -->
+
+        <g>
+
+          <circle
+            class="node-circle"
+            cx="540"
+            cy="80"
+            r="30"
+          />
+
+          <text
+            class="node-label"
+            x="540"
+            y="86"
+            text-anchor="middle"
+          >
+            R
+          </text>
+
+          <text
+            class="node-label"
+            x="540"
+            y="130"
+            text-anchor="middle"
+            style="fill:#7a8ba3;font-size:11px;"
+          >
+            React
+          </text>
+
+        </g>
+
+
+        <!-- Node -->
+
+        <g>
+
+          <circle
+            class="node-circle active"
+            cx="700"
+            cy="80"
+            r="30"
+          />
+
+          <text
+            class="node-label"
+            x="700"
+            y="86"
+            text-anchor="middle"
+          >
+            N
+          </text>
+
+          <text
+            class="node-label"
+            x="700"
+            y="130"
+            text-anchor="middle"
+            style="fill:#7a8ba3;font-size:11px;"
+          >
+            Node.js
+          </text>
+
+        </g>
+
+      </svg>
+
+    </div>
+
+  </section>
+<!-- =====================================
+     JARVIS PROFILE / DSA SECTION
+====================================== -->
+
+<section class="jarvis-section" id="profile">
+
+  <!-- AI HUD -->
+  <div class="ai-hud">
+    <span class="hud-dot"></span>
+    JARVIS CORE // ONLINE
+  </div>
+
+  <div class="profile-layout">
+
+    <!-- LEFT : PROFILE PHOTO -->
+
+    <div class="profile-visual">
+
+      <div class="scan-ring ring-1"></div>
+      <div class="scan-ring ring-2"></div>
+      <div class="scan-ring ring-3"></div>
+
+      <div class="profile-glow"></div>
+
+      <div class="profile-photo">
+
+        <!-- Replace profile.jpg with your image -->
+        <img src="profile .jpeg" alt="Sadhan Pradhan">
+
+        <div class="scan-line"></div>
+
+      </div>
+
+      <div class="orbit orbit-1">
+        <span>JAVA</span>
+      </div>
+
+      <div class="orbit orbit-2">
+        <span>AI</span>
+      </div>
+
+      <div class="orbit orbit-3">
+        <span>DSA</span>
+      </div>
+
+      <div class="status-card">
+        <span class="status-light"></span>
+        SYSTEM ONLINE
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT : INTRO -->
+
+    <div class="profile-content">
+
+      <div class="eyebrow">
+        intelligence // developer profile
+      </div>
+
+      <h2>
+        Building systems that
+        <span class="grad">think.</span>
+      </h2>
+
+      <p class="profile-description">
+
+        Full Stack MERN Developer focused on
+        <strong>DSA, Java, AI Agents, LLMs and REST APIs.</strong>
+
+        I build scalable applications and intelligent
+        systems that connect data, APIs and AI into
+        real-world products.
+
+      </p>
+
+
+      <!-- STATS -->
+
+      <div class="stat-grid">
+
+        <div class="stat-card">
+
+          <span class="stat-number" data-count="2000">
+            0
+          </span>
+
+          <span class="stat-plus">+</span>
+
+          <p>DSA Problems</p>
+
+          <small>Solved</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <span class="stat-number" data-count="4">
+            0
+          </span>
+
+          <p>Core</p>
+
+          <small>Technologies</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <span class="stat-number" data-count="3">
+            0
+          </span>
+
+          <p>Competitive</p>
+
+          <small>Platforms</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <span class="stat-number" data-count="100">
+            0
+          </span>
+
+          <span class="stat-plus">%</span>
+
+          <p>Problem</p>
+
+          <small>Solving Mindset</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       DSA / CODING PROFILES
+  ====================================== -->
+
+  <div class="coding-zone">
+
+    <div class="head">
+
+      <span class="idx">
+        // competitive.intelligence
+      </span>
+
+      <h2>
+        DSA &amp; Coding
+      </h2>
+
+      <div class="rule"></div>
+
+    </div>
+
+
+    <div class="coding-grid">
+
+
+      <!-- LEETCODE -->
+
+      <a href="#" class="coding-card leetcode-card">
+
+        <div class="coding-icon">
+          LC
+        </div>
+
+        <div class="coding-info">
+
+          <span class="platform">
+            LEETCODE
+          </span>
+
+          <h3>
+            2000+ Problems
+          </h3>
+
+          <p>
+            Algorithms · Data Structures · Optimization
+          </p>
+
+        </div>
+
+        <span class="open-arrow">
+          ↗
+        </span>
+
+      </a>
+
+
+      <!-- CODECHEF -->
+
+      <a href="#" class="coding-card codechef-card">
+
+        <div class="coding-icon">
+          CC
+        </div>
+
+        <div class="coding-info">
+
+          <span class="platform">
+            CODECHEF
+          </span>
+
+          <h3>
+            Competitive Programming
+          </h3>
+
+          <p>
+            Contests · Problem Solving · Algorithms
+          </p>
+
+        </div>
+
+        <span class="open-arrow">
+          ↗
+        </span>
+
+      </a>
+
+
+      <!-- CODEFORCES -->
+
+      <a href="#" class="coding-card codeforces-card">
+
+        <div class="coding-icon">
+          CF
+        </div>
+
+        <div class="coding-info">
+
+          <span class="platform">
+            CODEFORCES
+          </span>
+
+          <h3>
+            Algorithmic Programming
+          </h3>
+
+          <p>
+            Rating · Contests · Advanced Algorithms
+          </p>
+
+        </div>
+
+        <span class="open-arrow">
+          ↗
+        </span>
+
+      </a>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       AI / ADVANCED KNOWLEDGE
+  ====================================== -->
+
+  <div class="ai-zone">
+
+    <div class="head">
+
+      <span class="idx">
+        // ai.systems
+      </span>
+
+      <h2>
+        Advanced Intelligence
+      </h2>
+
+      <div class="rule"></div>
+
+    </div>
+
+
+    <div class="ai-grid">
+
+
+      <div class="ai-card">
+
+        <div class="ai-card-icon">
+          ◉
+        </div>
+
+        <h3>
+          LLM Engineering
+        </h3>
+
+        <p>
+          Building applications powered by
+          Large Language Models, prompt engineering,
+          context management and intelligent workflows.
+        </p>
+
+        <div class="ai-tags">
+
+          <span>LLMs</span>
+          <span>Prompt Engineering</span>
+          <span>RAG</span>
+          <span>Embeddings</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="ai-card">
+
+        <div class="ai-card-icon">
+          ◈
+        </div>
+
+        <h3>
+          AI Agents
+        </h3>
+
+        <p>
+          Designing autonomous AI workflows capable
+          of reasoning, tool usage, API calls,
+          memory and multi-step task execution.
+        </p>
+
+        <div class="ai-tags">
+
+          <span>AI Agents</span>
+          <span>Tools</span>
+          <span>Memory</span>
+          <span>Workflows</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="ai-card">
+
+        <div class="ai-card-icon">
+          ⌁
+        </div>
+
+        <h3>
+          REST APIs
+        </h3>
+
+        <p>
+          Designing scalable REST APIs with
+          authentication, validation, middleware,
+          database integration and clean architecture.
+        </p>
+
+        <div class="ai-tags">
+
+          <span>REST</span>
+          <span>JWT</span>
+          <span>OAuth</span>
+          <span>Express</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="ai-card">
+
+        <div class="ai-card-icon">
+          ☕
+        </div>
+
+        <h3>
+          Java Engineering
+        </h3>
+
+        <p>
+          Strong foundation in Java, OOP,
+          Collections, Algorithms, Data Structures
+          and competitive programming.
+        </p>
+
+        <div class="ai-tags">
+
+          <span>Java</span>
+          <span>OOP</span>
+          <span>DSA</span>
+          <span>Collections</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       JARVIS COMMAND PANEL
+  ====================================== -->
+
+  <div class="jarvis-terminal">
+
+    <div class="jarvis-terminal-top">
+
+      <div class="terminal-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <span>
+        JARVIS // CORE SYSTEM
+      </span>
+
+      <span class="terminal-online">
+        ● ONLINE
+      </span>
+
+    </div>
+
+
+    <div class="jarvis-terminal-body">
+
+      <div class="terminal-line">
+        <span class="prompt">></span>
+        Initializing developer intelligence...
+      </div>
+
+      <div class="terminal-line">
+        <span class="prompt">></span>
+        Loading DSA knowledge base...
+        <span class="success">
+          [2000+ SOLVED]
+        </span>
+      </div>
+
+      <div class="terminal-line">
+        <span class="prompt">></span>
+        Connecting AI modules...
+        <span class="success">
+          [CONNECTED]
+        </span>
+      </div>
+
+      <div class="terminal-line">
+        <span class="prompt">></span>
+        REST API layer...
+        <span class="success">
+          [READY]
+        </span>
+      </div>
+
+      <div class="terminal-line">
+        <span class="prompt">></span>
+        Java engine...
+        <span class="success">
+          [READY]
+        </span>
+      </div>
+
+      <div class="terminal-line final-line">
+        <span class="prompt">></span>
+        All systems operational.
+        <span class="cursor">_</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- =====================================
+       ABOUT
+  ====================================== -->
+
+  <section id="about">
+
+    <div class="head">
+
+      <span class="idx">
+        // about
+      </span>
+
+      <h2>
+        How I build
+      </h2>
+
+      <div class="rule"></div>
+
+    </div>
+
+
+    <div class="about-grid">
+
+      <div>
+
+        <p>
+
+          I care about the layer most people never see:
+          the <strong>data model</strong> that makes
+          everything downstream simple or painful.
+
+          I design schemas and API contracts first,
+          then build interfaces that never have to
+          work around bad decisions made three layers below.
+
+        </p>
+
+
+        <p>
+
+          On the backend that means
+          <strong>Node.js</strong> and
+          <strong>Express</strong> services with clear
+          boundaries, validated inputs, and
+          <strong>MongoDB</strong> collections shaped
+          around how the app actually queries data.
+
+        </p>
+
+
+        <p>
+
+          On the frontend it means
+          <strong>React</strong> components that stay
+          predictable under real usage:
+
+          loading states, empty states,
+          and error states get the same attention
+          as the happy path.
+
+        </p>
+
+      </div>
+
+
+      <!-- TERMINAL -->
+
+      <div class="terminal">
+
+        <div class="terminal-bar">
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+
+        <pre><span class="c">// sadhan.pradhan/about.js</span>
+
+<span class="k">const</span> developer = {
+
+  name:
+    <span class="s">'Sadhan Pradhan'</span>,
+
+  role:
+    <span class="s">'Full Stack MERN Developer'</span>,
+
+  based:
+    <span class="s">'Kolkata, India'</span>,
+
+  experience:
+    <span class="p">4</span>,
+
+  focus: [
+    <span class="s">'API design'</span>,
+    <span class="s">'data modeling'</span>,
+    <span class="s">'realtime UI'</span>
+  ],
+
+  currentlyLearning:
+    <span class="s">'distributed systems'</span>
+
+};
+
+<span class="k">export default</span> developer;</pre>
+
+      </div>
+
+    </div>
+
+  </section>
+
+<!-- =====================================
+     DSA / PROFILE / AI SECTION
+====================================== -->
+
+<section id="dsa" class="dsa-section">
+
+  <div class="head">
+    <span class="idx">// dsa + beyond</span>
+
+    <h2>
+      The Engineer Behind The Code
+    </h2>
+
+    <div class="rule"></div>
+  </div>
+
+
+  <div class="developer-showcase">
+
+    <!-- =================================
+         PROFILE PHOTO
+    ================================== -->
+
+    <div class="profile-panel">
+
+      <div class="profile-glow"></div>
+
+      <div class="profile-image-wrap">
+
+        <div class="profile-ring ring-one"></div>
+        <div class="profile-ring ring-two"></div>
+
+        <div class="profile-image">
+
+          <img
+            src="profile .jpeg"
+            alt="Sadhan Pradhan"
+          >
+
+        </div>
+
+        <span class="orbit-dot dot-one"></span>
+        <span class="orbit-dot dot-two"></span>
+        <span class="orbit-dot dot-three"></span>
+
+      </div>
+
+
+      <div class="profile-info">
+
+        <div class="profile-status">
+          <span></span>
+          ONLINE / AVAILABLE
+        </div>
+
+        <h3>
+          Sadhan Pradhan
+        </h3>
+
+        <p>
+          Full Stack MERN Developer
+          <span>+</span>
+          DSA Enthusiast
+        </p>
+
+        <div class="profile-tags">
+
+          <span>Java</span>
+          <span>MERN</span>
+          <span>DSA</span>
+          <span>AI</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================
+         DSA STATS
+    ================================== -->
+
+    <div class="dsa-content">
+
+      <div class="dsa-intro">
+
+        <span class="mini-label">
+          // competitive programming
+        </span>
+
+        <h3>
+          2000<span>+</span>
+          <br>
+          Problems Solved.
+        </h3>
+
+        <p>
+          I don't just write code.
+          I break problems down, find patterns,
+          optimize the solution and make the
+          machine do the heavy lifting.
+        </p>
+
+      </div>
+
+
+      <!-- STATS -->
+
+      <div class="stats-grid">
+
+        <div class="stat-box">
+
+          <span class="stat-number">
+            2000+
+          </span>
+
+          <span class="stat-label">
+            DSA Problems
+          </span>
+
+        </div>
+
+
+        <div class="stat-box">
+
+          <span class="stat-number">
+            500+
+          </span>
+
+          <span class="stat-label">
+            Days Coding
+          </span>
+
+        </div>
+
+
+        <div class="stat-box">
+
+          <span class="stat-number">
+            4+
+          </span>
+
+          <span class="stat-label">
+            Core Languages
+          </span>
+
+        </div>
+
+
+        <div class="stat-box">
+
+          <span class="stat-number">
+            ∞
+          </span>
+
+          <span class="stat-label">
+            Curiosity
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       CODING PROFILES
+  ====================================== -->
+
+  <div class="coding-heading">
+
+    <span class="mini-label">
+      // battle logs
+    </span>
+
+    <h3>
+      Where I Fight The Algorithms
+    </h3>
+
+  </div>
+
+
+  <div class="coding-grid">
+
+
+    <!-- LEETCODE -->
+
+    <a
+      href="#"
+      class="coding-card leetcode-card"
+      target="_blank"
+    >
+
+      <div class="coding-card-glow"></div>
+
+      <div class="platform-logo">
+        LC
+      </div>
+
+      <div class="coding-info">
+
+        <span class="platform-name">
+          LeetCode
+        </span>
+
+        <h4>
+          Problem Solver
+        </h4>
+
+        <p>
+          Algorithms · Data Structures ·
+          Optimization
+        </p>
+
+      </div>
+
+      <span class="visit-arrow">
+        ↗
+      </span>
+
+    </a>
+
+
+    <!-- CODECHEF -->
+
+    <a
+      href="#"
+      class="coding-card codechef-card"
+      target="_blank"
+    >
+
+      <div class="coding-card-glow"></div>
+
+      <div class="platform-logo">
+        CC
+      </div>
+
+      <div class="coding-info">
+
+        <span class="platform-name">
+          CodeChef
+        </span>
+
+        <h4>
+          Competitive Coder
+        </h4>
+
+        <p>
+          Contests · Problem Solving ·
+          Competitive Programming
+        </p>
+
+      </div>
+
+      <span class="visit-arrow">
+        ↗
+      </span>
+
+    </a>
+
+
+    <!-- CODEFORCES -->
+
+    <a
+      href="#"
+      class="coding-card codeforces-card"
+      target="_blank"
+    >
+
+      <div class="coding-card-glow"></div>
+
+      <div class="platform-logo">
+        CF
+      </div>
+
+      <div class="coding-info">
+
+        <span class="platform-name">
+          Codeforces
+        </span>
+
+        <h4>
+          Algorithmic Warrior
+        </h4>
+
+        <p>
+          Rating · Contests ·
+          Advanced Algorithms
+        </p>
+
+      </div>
+
+      <span class="visit-arrow">
+        ↗
+      </span>
+
+    </a>
+
+  </div>
+
+
+  <!-- =====================================
+       ADVANCED KNOWLEDGE
+  ====================================== -->
+
+  <div class="knowledge-heading">
+
+    <span class="mini-label">
+      // beyond the stack
+    </span>
+
+    <h3>
+      Advanced Knowledge
+    </h3>
+
+  </div>
+
+
+  <div class="knowledge-grid">
+
+
+    <!-- JAVA -->
+
+    <div class="knowledge-card">
+
+      <div class="knowledge-icon">
+        ☕
+      </div>
+
+      <div>
+
+        <span class="knowledge-number">
+          01
+        </span>
+
+        <h4>
+          Advanced Java
+        </h4>
+
+        <p>
+          OOP, Collections, Multithreading,
+          Exception Handling, Streams,
+          Generics, JVM concepts and
+          performance-oriented programming.
+        </p>
+
+      </div>
+
+      <div class="knowledge-line"></div>
+
+    </div>
+
+
+    <!-- LLM -->
+
+    <div class="knowledge-card">
+
+      <div class="knowledge-icon">
+        ◈
+      </div>
+
+      <div>
+
+        <span class="knowledge-number">
+          02
+        </span>
+
+        <h4>
+          LLM Engineering
+        </h4>
+
+        <p>
+          Prompt Engineering, RAG,
+          embeddings, vector databases,
+          context management, tool calling
+          and LLM-powered applications.
+        </p>
+
+      </div>
+
+      <div class="knowledge-line"></div>
+
+    </div>
+
+
+    <!-- AI AGENTS -->
+
+    <div class="knowledge-card">
+
+      <div class="knowledge-icon">
+        ✦
+      </div>
+
+      <div>
+
+        <span class="knowledge-number">
+          03
+        </span>
+
+        <h4>
+          AI Agents
+        </h4>
+
+        <p>
+          Agent workflows, tool use,
+          function calling, memory,
+          reasoning pipelines and
+          autonomous task execution.
+        </p>
+
+      </div>
+
+      <div class="knowledge-line"></div>
+
+    </div>
+
+
+    <!-- REST API -->
+
+    <div class="knowledge-card">
+
+      <div class="knowledge-icon">
+        ⇄
+      </div>
+
+      <div>
+
+        <span class="knowledge-number">
+          04
+        </span>
+
+        <h4>
+          REST APIs
+        </h4>
+
+        <p>
+          Scalable API architecture,
+          authentication, authorization,
+          JWT, validation, pagination,
+          caching and error handling.
+        </p>
+
+      </div>
+
+      <div class="knowledge-line"></div>
+
+    </div>
+
+
+    <!-- SYSTEM DESIGN -->
+
+    <div class="knowledge-card">
+
+      <div class="knowledge-icon">
+        ◉
+      </div>
+
+      <div>
+
+        <span class="knowledge-number">
+          05
+        </span>
+
+        <h4>
+          System Design
+        </h4>
+
+        <p>
+          Scalable architecture, databases,
+          caching, queues, load balancing,
+          API design and distributed systems.
+        </p>
+
+      </div>
+
+      <div class="knowledge-line"></div>
+
+    </div>
+
+
+    <!-- DSA -->
+
+    <div class="knowledge-card">
+
+      <div class="knowledge-icon">
+        λ
+      </div>
+
+      <div>
+
+        <span class="knowledge-number">
+          06
+        </span>
+
+        <h4>
+          Advanced DSA
+        </h4>
+
+        <p>
+          Graphs, DP, Trees, Tries,
+          Sliding Window, Binary Search,
+          Greedy, Backtracking and
+          advanced problem-solving patterns.
+        </p>
+
+      </div>
+
+      <div class="knowledge-line"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       CODING TERMINAL
+  ====================================== -->
+
+  <div class="code-mindset">
+
+    <div class="terminal-bar">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+      <label>
+        sadhan@dev:~/mindset
+      </label>
+
+    </div>
+
+    <div class="code-lines">
+
+      <p>
+        <span class="code-green">
+          $
+        </span>
+        solve(problem)
+      </p>
+
+      <p>
+        <span class="code-purple">
+          →
+        </span>
+        analyze_constraints();
+      </p>
+
+      <p>
+        <span class="code-purple">
+          →
+        </span>
+        find_pattern();
+      </p>
+
+      <p>
+        <span class="code-purple">
+          →
+        </span>
+        optimize_solution();
+      </p>
+
+      <p>
+        <span class="code-green">
+          ✓
+        </span>
+        accepted
+      </p>
+
+    </div>
+
+    <div class="terminal-cursor"></div>
+
+  </div>
+
+</section>
+  <!-- =====================================
+       SKILLS
+  ====================================== -->
+
+  <section id="skills">
+
+    <div class="head">
+
+      <span class="idx">
+        // skills
+      </span>
+
+      <h2>
+        Toolkit
+      </h2>
+
+      <div class="rule"></div>
+
+    </div>
+
+
+    <div class="skills-wrap">
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        MongoDB &amp; Mongoose
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        Express.js
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        React &amp; Hooks
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        Node.js
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        Redux Toolkit
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        REST &amp; GraphQL
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        Socket.io
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        JWT &amp; OAuth
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        Docker
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        AWS
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        Tailwind CSS
+      </span>
+
+      <span
+        class="skill-pill"
+        data-mark="▹"
+      >
+        Jest &amp; Cypress
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       PROJECTS
+  ====================================== -->
+
+  <section id="projects">
+
+    <div class="head">
+
+      <span class="idx">
+        // projects
+      </span>
+
+      <h2>
+        Selected work
+      </h2>
+
+      <div class="rule"></div>
+
+    </div>
+
+
+    <div class="project-grid">
+
+
+      <!-- PROJECT 1 -->
+
+      <div class="card">
+
+        <div class="card-top">
+
+          <div class="card-icon">
+            🍲
+          </div>
+
+          <div class="card-status">
+
+            <span class="d"></span>
+
+            live
+
+          </div>
+
+        </div>
+
+
+        <h3>
+          PlateShare
+        </h3>
+
+
+        <p>
+
+          A donation platform connecting restaurants
+          with surplus food to nearby shelters in real
+          time, with route optimization so pickups
+          actually happen before food goes to waste.
+
+        </p>
+
+
+        <div class="tags">
+
+          <span class="tag">
+            React
+          </span>
+
+          <span class="tag">
+            Node.js
+          </span>
+
+          <span class="tag">
+            Express
+          </span>
+
+          <span class="tag">
+            MongoDB
+          </span>
+
+          <span class="tag">
+            Socket.io
+          </span>
+
+        </div>
+
+
+        <div class="card-links">
+
+          <a href="#">
+            ↗ Live demo
+          </a>
+
+          <a href="#">
+            ⌥ Source
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- PROJECT 2 -->
+
+      <div class="card">
+
+        <div class="card-top">
+
+          <div class="card-icon">
+            📊
+          </div>
+
+          <div class="card-status">
+
+            <span class="d"></span>
+
+            live
+
+          </div>
+
+        </div>
+
+
+        <h3>
+          PulseBoard
+        </h3>
+
+
+        <p>
+
+          Realtime analytics dashboard for small
+          e-commerce stores — live order streams,
+          cohort retention charts, and inventory alerts
+          pushed the moment stock crosses a threshold.
+
+        </p>
+
+
+        <div class="tags">
+
+          <span class="tag">
+            React
+          </span>
+
+          <span class="tag">
+            Redux
+          </span>
+
+          <span class="tag">
+            Express
+          </span>
+
+          <span class="tag">
+            MongoDB
+          </span>
+
+          <span class="tag">
+            Chart.js
+          </span>
+
+        </div>
+
+
+        <div class="card-links">
+
+          <a href="#">
+            ↗ Live demo
+          </a>
+
+          <a href="#">
+            ⌥ Source
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- PROJECT 3 -->
+
+      <div class="card">
+
+        <div class="card-top">
+
+          <div class="card-icon">
+            🧩
+          </div>
+
+          <div class="card-status">
+
+            <span class="d"></span>
+
+            live
+
+          </div>
+
+        </div>
+
+
+        <h3>
+          CodeCrate
+        </h3>
+
+
+        <p>
+
+          A collaborative snippet manager for engineering
+          teams — shared collections, inline comments,
+          and live multi-cursor editing for pairing
+          on a fix without a call.
+
+        </p>
+
+
+        <div class="tags">
+
+          <span class="tag">
+            React
+          </span>
+
+          <span class="tag">
+            Node.js
+          </span>
+
+          <span class="tag">
+            MongoDB
+          </span>
+
+          <span class="tag">
+            Socket.io
+          </span>
+
+          <span class="tag">
+            JWT
+          </span>
+
+        </div>
+
+
+        <div class="card-links">
+
+          <a href="#">
+            ↗ Live demo
+          </a>
+
+          <a href="#">
+            ⌥ Source
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- PROJECT 4 -->
+
+      <div class="card">
+
+        <div class="card-top">
+
+          <div class="card-icon">
+            🥾
+          </div>
+
+          <div
+            class="card-status"
+            style="color:var(--amber);"
+          >
+
+            <span
+              class="d"
+              style="background:var(--amber);box-shadow:0 0 6px var(--amber);"
+            ></span>
+
+            in progress
+
+          </div>
+
+        </div>
+
+
+        <h3>
+          TrailMate
+        </h3>
+
+
+        <p>
+
+          A social app for hikers to log routes,
+          share GPS-tracked trails, and warn each
+          other about conditions — offline-first
+          so it still works with zero signal.
+
+        </p>
+
+
+        <div class="tags">
+
+          <span class="tag">
+            React Native
+          </span>
+
+          <span class="tag">
+            Express
+          </span>
+
+          <span class="tag">
+            MongoDB
+          </span>
+
+          <span class="tag">
+            Mapbox
+          </span>
+
+        </div>
+
+
+        <div class="card-links">
+
+          <a href="#">
+            ↗ Preview
+          </a>
+
+          <a href="#">
+            ⌥ Source
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       CONTACT
+  ====================================== -->
+
+  <section
+    class="contact"
+    id="contact"
+  >
+
+    <div
+      class="eyebrow"
+      style="justify-content:center;"
+    >
+      let's talk
+    </div>
+
+
+    <h2>
+
+      Have a product to build?
+      <br>
+
+      I'd like to hear about it.
+
+    </h2>
+
+
+    <p>
+
+      Open to full-time roles and select
+      freelance projects.
+
+    </p>
+
+
+    <div class="contact-actions">
+
+      <a
+        class="btn btn-primary"
+        href="mailto:arjun.mehta.dev@example.com"
+      >
+        Email me
+      </a>
+
+      <a
+        class="btn btn-ghost"
+        href="#"
+      >
+        GitHub
+      </a>
+
+      <a
+        class="btn btn-ghost"
+        href="#"
+      >
+        LinkedIn
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer>
+
+    <div class="footer-main">
+
+      <div class="footer-grid">
+
+
+        <!-- BRAND -->
+
+        <div class="footer-brand">
+
+          <div class="logo">
+
+            <span class="dot"></span>
+
+            sadhan pradhan
+
+          </div>
+
+
+          <p>
+
+            Full Stack MERN Developer crafting
+            scalable, performant and beautiful
+            web experiences.
+
+          </p>
+
+
+          <div
+            class="footer-socials"
+            style="margin-top:24px;"
+          >
+
+            <a
+              href="#"
+              class="social"
+              aria-label="GitHub"
+            >
+              GH
+            </a>
+
+            <a
+              href="#"
+              class="social"
+              aria-label="LinkedIn"
+            >
+              IN
+            </a>
+
+            <a
+              href="#"
+              class="social"
+              aria-label="Twitter"
+            >
+              X
+            </a>
+
+            <a
+              href="mailto:arjun.mehta.dev@example.com"
+              class="social"
+              aria-label="Email"
+            >
+              @
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div>
+
+          <div class="footer-title">
+            NAVIGATION
+          </div>
+
+          <div class="footer-links">
+
+            <a href="#top">
+              01 / Home
+            </a>
+
+            <a href="#about">
+              02 / About
+            </a>
+
+            <a href="#skills">
+              03 / Skills
+            </a>
+
+            <a href="#projects">
+              04 / Projects
+            </a>
+
+            <a href="#contact">
+              05 / Contact
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- STACK -->
+
+        <div>
+
+          <div class="footer-title">
+            STACK
+          </div>
+
+          <div class="footer-links">
+
+            <a href="#">
+              MongoDB
+            </a>
+
+            <a href="#">
+              Express.js
+            </a>
+
+            <a href="#">
+              React
+            </a>
+
+            <a href="#">
+              Node.js
+            </a>
+
+            <a href="#">
+              JavaScript
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- AVAILABILITY -->
+
+        <div>
+
+          <div class="footer-title">
+            AVAILABILITY
+          </div>
+
+          <div class="footer-links">
+
+            <a href="#contact">
+              Full-time roles
+            </a>
+
+            <a href="#contact">
+              Freelance work
+            </a>
+
+            <a href="#contact">
+              Collaborations
+            </a>
+
+            <a href="mailto:arjun.mehta.dev@example.com">
+              Let's talk →
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER BOTTOM -->
+
+      <div class="footer-bottom">
+
+        <span>
+          © 2026 Sadhan Pradhan.
+          All rights reserved.
+        </span>
+
+
+        <div class="footer-status">
+
+          <span></span>
+
+          Available for opportunities
+
+        </div>
+
+
+        <a href="#top">
+          Back to top ↑
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================
+       SCROLL TOP BUTTON
+  ====================================== -->
+
+  <button
+    class="scroll-top"
+    id="scrollTop"
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+<script src="script.js"></script>
+
+</body>
+
+</html>
